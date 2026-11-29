@@ -193,7 +193,7 @@ int main()
     bool running = true;
     while (running)
     {
-        printf("1. To invert the color. \n2. Make image blur \n3. Make image circular blur \n4. Exit the program. \n ");
+        printf("1. To invert the color. \n2. Make image blur \n3. Make image circular blur \n4. Make image grayscaled \n5. Exit the program. \n ");
         printf("Enter choice: ");
         scanf("%d", &choice);
         switch (choice)
@@ -213,7 +213,7 @@ int main()
 
         case 2:
 
-            if (n_blurred->pixels)
+            if (n_blurred->width)
             {
                 printf("Already implemented.\n");
                 break;
@@ -269,10 +269,9 @@ int main()
                 printf("Grayscale image saved as grayscale_img.png\n");
             break;
 
-                case 5:
+        case 5:
 
             running = false;
-            std::printf("Ending program...\n");
             break;
 
         default:
