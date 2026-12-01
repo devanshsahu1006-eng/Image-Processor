@@ -17,7 +17,11 @@
 - [x] Ring blur (3x3, center excluded)
 - [x] Grayscale
 - [ ] Brightness, threshold
+<<<<<<< HEAD
+- [x] Timing and single-threaded baseline
+=======
 - [ ] Timing and single-threaded baseline
+>>>>>>> ae6c7515f12aea98313247e0248d22ac9f4a0444
 - [ ] Multithreading
 - [ ] SIMD
 - [ ] Dithering, FFT
@@ -37,5 +41,9 @@ g++ -std=c++17 -O2 -I third_party main.cpp -o imgproc
   `(y * width + x) * channels + c`.
 
 ## Reference 
+<<<<<<< HEAD
+[Additional library](https://github.com/nothings/stb/) has be taken from the given repo.
+=======
 [Additional library](https://github.com/nothings/stb/) has be taken from the given repo.
 
+>>>>>>> ae6c7515f12aea98313247e0248d22ac9f4a0444
