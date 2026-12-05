@@ -24,9 +24,7 @@
 - [ ] Effect pipeline
 
 ## Build and run
-g++ -std=c++17 -O2 -I third_party main.cpp -o imgproc
 
-.\imgproc.exe
 
 ## Notes
 - Image files are decoded into raw pixels (and encoded back) by stb_image
