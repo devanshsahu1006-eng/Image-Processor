@@ -35,9 +35,4 @@
   `(y * width + x) * channels + c`.
 
 ## Reference 
-<<<<<<< HEAD
 [Additional library](https://github.com/nothings/stb/) has be taken from the given repo.
-=======
-[Additional library](https://github.com/nothings/stb/) has be taken from the given repo.
-
->>>>>>> ae6c7515f12aea98313247e0248d22ac9f4a0444
