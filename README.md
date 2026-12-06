@@ -18,7 +18,7 @@
 - [x] Grayscale
 - [ ] Brightness, threshold
 - [x] Timing and single-threaded baseline
-- [ ] Multithreading
+- [x] Multithreading
 - [ ] SIMD
 - [ ] Dithering, FFT
 - [ ] Effect pipeline
