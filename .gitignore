@@ -1,3 +1,13 @@
+# compiled programs (build into a build/ folder)
+build/
 *.exe
 *.o
 *.out
+
+# generated images (the programs write these; anyone can recreate them)
+output/
+
+# editor and OS files
+.vscode/
+.DS_Store
+Thumbs.db

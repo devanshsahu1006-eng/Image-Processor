@@ -8,6 +8,15 @@
   - Make ring blurred image
   - Add grayscale effect
 
+
+## Effects
+| Effect | Kind | Status |
+|---|---|---|
+| Color inversion | per pixel | single- and multi-threaded |
+| Grayscale | per pixel | single- and multi-threaded |
+| Gaussian blur (3x3, 10 passes) | neighbourhood | single- and multi-threaded |
+| Ring blur (3x3, centre excluded, 10 passes) | neighbourhood | single- and multi-threaded |
+
     
 ## Goals
 - [x] Load and save images (stb_image)
@@ -23,8 +32,56 @@
 - [ ] Dithering, FFT
 - [ ] Effect pipeline
 
-## Build and run
+## Layout
+```
+image.h is copied into each folder
+Single_threaded/    one thread: main menu, benchmark, operations/
+Multi_threaded/     threaded effects: main menu, benchmark, check.cpp
+third_party/        stb_image, stb_image_write
+input/              test images
+```
 
+## Build and run
+Tested with g++ on WSL/Ubuntu. On Windows, MSYS2 UCRT64 g++ works with the
+same commands. Each program reads `test.png` from the current folder and
+writes its results to `output/`, so run it from inside its own folder.
+
+Single-threaded:
+```
+cd Single_threaded
+mkdir -p output build
+g++ -std=c++17 -O2 main.cpp -o build/main
+g++ -std=c++17 -O2 benchmarking.cpp -o build/benchmarking
+./build/main
+```
+
+Multi-threaded:
+```
+cd Multi_threaded
+mkdir -p output build
+g++ -std=c++17 -O2 -pthread main.cpp -o build/main
+g++ -std=c++17 -O2 -pthread multi_thd_benchmarking.cpp -o build/benchmarking
+g++ -std=c++17 -O2 -pthread check.cpp -o build/check
+./build/main
+./build/check
+```
+
+Always build with `-O2`: an unoptimized build is about 3x slower and makes
+benchmark numbers meaningless.
+
+
+## Benchmarks
+Environment: _fill in: CPU, cores, OS/WSL, g++ version, `-O2`, image size_
+
+One run = _fill in: how many passes per effect_. Median of 10 runs after one
+warmup run.
+
+| Effect | 1 thread (ms) | 2 threads | 4 threads | 8 threads | Speedup at 4 |
+|---|---|---|---|---|---|
+| Invert | | | | | |
+| Grayscale | | | | | |
+| Gaussian blur | | | | | |
+| Ring blur | | | | | |
 
 ## Notes
 - Image files are decoded into raw pixels (and encoded back) by stb_image
