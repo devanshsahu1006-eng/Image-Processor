@@ -1,7 +1,7 @@
 #define STB_IMAGE_IMPLEMENTATION
-#include "third_party/stb_image.h"
+#include "../third_party/stb_image.h"
 #define STB_IMAGE_WRITE_IMPLEMENTATION
-#include "third_party/stb_image_write.h"
+#include "../third_party/stb_image_write.h"
 #include "image.h"
 #include <cstdlib>
 #include <cstdio>
@@ -45,7 +45,10 @@ void benchmark_c_inversion(img *main_image)
     for (int run = 0; run < 11; run++)
     {
         img *c_inverted = (img *)malloc(sizeof(img));
-        c_inverted->pixels = NULL;
+        c_inverted->pixels = (unsigned char *)malloc((size_t)width * height * channels);
+        c_inverted->width = width;
+        c_inverted->height = height;
+        c_inverted->channels = channels;
 
         int thread_partition;
         std::printf("\nEnter number of threads: ");
@@ -107,7 +110,10 @@ void benchmark_n_blur(img *main_image)
     for (int run = 0; run < 11; run++)
     {
         img *blurred = (img *)malloc(sizeof(img));
-        blurred->pixels = NULL;
+        blurred->pixels = (unsigned char *)malloc((size_t)main_image->width * main_image->height * main_image->channels);
+        blurred->width = main_image->width;
+        blurred->height = main_image->height;
+        blurred->channels = main_image->channels;
 
         img *tmp = (img *)calloc(1, sizeof(img));
         if (!tmp)
@@ -198,14 +204,17 @@ void benchmark_c_blur(img *main_image)
 {
     double total_time = 0;
     double times[10];
-    int width = main_image -> width;
-    int height = main_image -> height;
-    int channels = main_image -> channels;
+    int width = main_image->width;
+    int height = main_image->height;
+    int channels = main_image->channels;
 
     for (int run = 0; run < 11; run++)
     {
         img *blurred = (img *)malloc(sizeof(img));
-        blurred->pixels = NULL;
+        blurred->pixels = (unsigned char *)malloc((size_t)width * height * channels);
+        blurred->width = width;
+        blurred->height = height;
+        blurred->channels = channels;
 
         img *tmp = (img *)calloc(1, sizeof(img));
         tmp->pixels = (unsigned char *)malloc((size_t)width * height * channels);
@@ -288,8 +297,21 @@ void benchmark_grayscale(img *main_image)
 
     for (int run = 0; run < 11; run++)
     {
-        img *grayscaled = (img *)malloc(sizeof(img));
-        grayscaled->pixels = NULL;
+        img *grayscaled = (img *)calloc(1, sizeof(img));
+
+        grayscaled->pixels = (unsigned char *)malloc(
+            (size_t)width * height * 3);
+
+        if (!grayscaled->pixels)
+        {
+            printf("Out of memory\n");
+            free(grayscaled);
+            break;
+        }
+
+        grayscaled->width = width;
+        grayscaled->height = height;
+        grayscaled->channels = 3;
 
         int thread_partition;
         std::printf("\nEnter number of threads: ");
@@ -302,7 +324,7 @@ void benchmark_grayscale(img *main_image)
 
         Clock::time_point start = Clock::now();
 
-        long long total = (long long)width * height * channels;
+        long long total = (long long)width * height;
         long long chunk = total / thread_partition;
 
         vector<thread> t;

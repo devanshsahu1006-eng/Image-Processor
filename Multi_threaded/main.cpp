@@ -359,7 +359,7 @@ int main()
 
                 Clock::time_point start = Clock::now();
 
-                long long total = (long long)width * height * channels;
+                long long total = (long long)width * height ;
                 long long chunk = total / thread_partition;
 
                 vector<thread> t;
