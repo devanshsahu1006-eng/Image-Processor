@@ -7,7 +7,7 @@
 #include <cstdio>
 #include <chrono>
 
-#include "operations\all_operation.hpp"
+#include "operations/all_operation.hpp"
 
 /*=========================== Helpers =========================================*/
 

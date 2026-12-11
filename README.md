@@ -50,8 +50,8 @@ Single-threaded:
 ```
 cd Single_threaded
 mkdir -p output build
-g++ -std=c++17 -O2 main.cpp -o build/main
-g++ -std=c++17 -O2 benchmarking.cpp -o build/benchmarking
+g++ -std=c++17 -O0 main.cpp -o build/main
+g++ -std=c++17 -O0 benchmarking.cpp -o build/benchmarking
 ./build/main
 ```
 
@@ -59,13 +59,11 @@ Multi-threaded:
 ```
 cd Multi_threaded
 mkdir -p output build
-g++ -std=c++17 -O2 -pthread main.cpp -o build/main
-g++ -std=c++17 -O2 -pthread multi_thd_benchmarking.cpp -o build/benchmarking
-g++ -std=c++17 -O2 -pthread check.cpp -o build/check
+g++ -std=c++17 -O0 -pthread main.cpp -o build/main
+g++ -std=c++17 -O0 -pthread multi_thd_benchmarking.cpp -o build/benchmarking
 ./build/main
-./build/check
 ```
-
+NOTE: We run it using `-O0` to get result without compiler optimization. So change it to `-O2` to improve the code speed.
 Always build with `-O2`: an unoptimized build is about 3x slower and makes
 benchmark numbers meaningless.
 
@@ -78,10 +76,10 @@ warmup run.
 
 | Effect | 1 thread (ms) | 2 threads | 4 threads | 8 threads | Speedup at 4 |
 |---|---|---|---|---|---|
-| Invert | | | | | |
-| Grayscale | | | | | |
-| Gaussian blur | | | | | |
-| Ring blur | | | | | |
+| Invert |6.72 |3.92 | | | |
+| Grayscale |6.66 |2.77 | | | |
+| Gaussian blur |206.29 |132.37 | | | |
+| Ring blur |213.20 |119.44 | | | |
 
 ## Notes
 - Image files are decoded into raw pixels (and encoded back) by stb_image

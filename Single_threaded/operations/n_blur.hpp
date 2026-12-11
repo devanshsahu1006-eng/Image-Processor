@@ -1,6 +1,5 @@
 #define GRAYSCALE_HPP
 
-#include "..\image.h"
 #include <stdlib.h>
 #include <cstdio>
 
